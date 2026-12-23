@@ -1,4 +1,10 @@
-# IF3170 G02 · Nutellabear
+# Hotel Booking Cancellation Prediction
+
+Predicts whether a hotel booking will be canceled, with five machine learning models written from scratch in NumPy.
+
+<p align="center"><img src="docs/architecture.svg" alt="Pipeline from raw hotel bookings through preprocessing and five models built from scratch to the Kaggle submission" width="860"></p>
+
+Course project for IF3170 Artificial Intelligence, ITB. Team: Group G02, Nutellabear.
 
 Repositori Tugas Besar 2 IF3170 Inteligensi Artifisial 2026/2027. Proyek ini memprediksi pembatalan pemesanan penginapan (`is_canceled`) dengan lima model yang diimplementasikan dari awal menggunakan NumPy: KNN, pohon keputusan C4.5, regresi logistik, SVM, dan Naive Bayes. Notebook membandingkan model pada data validasi yang sama dan menyediakan pembanding scikit-learn.
 

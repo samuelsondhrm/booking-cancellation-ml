@@ -1,0 +1,57 @@
+# Render: d2 --pad 16 --elk-nodeNodeBetweenLayers 44 --elk-edgeNodeBetweenLayers 22 --elk-padding "[top=46,left=24,bottom=24,right=24]" architecture.d2 architecture.svg
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme: 0
+    pad: 40
+    center: true
+  }
+}
+style.fill: "#FFFFFF"
+classes: {
+  card: {
+    style: { fill: "#FFFFFF"; stroke: "#CBD5E1"; stroke-width: 1; border-radius: 12; font-color: "#0F172A"; font-size: 18; bold: false }
+  }
+  main: {
+    style: { fill: "#EFF6FF"; stroke: "#2563EB"; stroke-width: 2; border-radius: 12; font-color: "#1E3A8A"; font-size: 18; bold: true }
+  }
+  data: {
+    style: { fill: "#F8FAFC"; stroke: "#94A3B8"; stroke-width: 1; stroke-dash: 4; border-radius: 12; font-color: "#334155"; font-size: 17; bold: false }
+  }
+  result: {
+    style: { fill: "#ECFDF5"; stroke: "#059669"; stroke-width: 2; border-radius: 12; font-color: "#065F46"; font-size: 18; bold: true }
+  }
+  group: {
+    style: { fill: "#FAFBFC"; stroke: "#E2E8F0"; stroke-width: 1; border-radius: 18; font-color: "#64748B"; font-size: 18; bold: false }
+  }
+  flow: {
+    style: { stroke: "#64748B"; stroke-width: 2; border-radius: 10; font-color: "#475569"; font-size: 15; italic: false }
+  }
+}
+
+direction: right
+raw: "Hotel\nbookings\n(CSV)" { class: data }
+prep: "Preprocessing" { class: group
+  clean: "Split 80/20,\ndrop bad\nrows" { class: card }
+  num: "Numeric: impute,\nclip, one-hot, scale" { class: card }
+  tree: "Tree: keep categories\nand missing values" { class: card }
+  raw: "Original features" { class: card }
+  clean -> num { class: flow }
+  clean -> tree { class: flow }
+  clean -> raw { class: flow }
+}
+models: "Models built from scratch" { class: group
+  a: "KNN\nLogistic regression\nSVM (SMO)" { class: main }
+  b: "Decision tree (C4.5)" { class: main }
+  c: "Naive Bayes" { class: main }
+}
+eval: "Validate and\ncompare with\nscikit-learn" { class: card }
+sub: "Kaggle CSV\n(final: KNN)" { class: result }
+raw -> prep.clean { class: flow }
+prep.num -> models.a { class: flow }
+prep.tree -> models.b { class: flow }
+prep.raw -> models.c { class: flow }
+models.a -> eval { class: flow }
+models.b -> eval { class: flow }
+models.c -> eval { class: flow }
+eval -> sub { class: flow }
